@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEGI Designs & Construction — From first sketch to finished structure.</title>
+  <meta name="description" content="Chennai-based civil & architectural engineering firm. Turning concepts into fully engineered, estimated, and buildable structures with uncompromising rigor." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Newsreader, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,wght@1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FBF9F5',
+            surface: '#FFFFFF',
+            'surface-subtle': '#F8F9FA',
+            obsidian: '#191C1E',
+            steel: '#2B5F8C',
+            'steel-dark': '#1A3C59',
+            'steel-light': '#EBF2F8',
+            'steel-border': '#D8E2EC',
+            borderline: '#E0E2EC',
+            whatsapp: '#25D366',
+            'whatsapp-dark': '#1EBE5D'
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Critical Inline Styles: Guarantees ZERO white flash across Mobile, Tablet & Desktop -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #FBF9F5 !important;
+      color: #191C1E;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-canvas text-obsidian font-sans antialiased min-h-screen flex flex-col selection:bg-steel-light selection:text-steel" style="background-color: #FBF9F5;">
+
+  <!-- =========================================================================
+       SIMPLE NO NETWORK / OFFLINE OVERLAY
+       ========================================================================= -->
+  <div id="offlineOverlay" class="hidden fixed inset-0 z-50 bg-[#FBF9F5] flex items-center justify-center p-4 sm:p-6 font-sans overflow-y-auto">
+    <div class="w-full max-w-sm bg-white border border-[#E0E2EC] rounded-2xl p-6 sm:p-8 text-center shadow-lg space-y-5 sm:space-y-6 my-auto">
+      
+      <!-- Simple Clean Icon -->
+      <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+        <i class="fa-solid fa-wifi text-2xl sm:text-3xl"></i>
+      </div>
+
+      <!-- Title & Description -->
+      <div class="space-y-1.5 sm:space-y-2">
+        <h2 class="text-lg sm:text-xl font-heading font-bold text-[#191C1E]">
+          No Internet Connection
+        </h2>
+        <p class="text-xs sm:text-sm text-[#5C6470] leading-relaxed">
+          Please check your network connection and try again.
+        </p>
+      </div>
+
+      <!-- Single Primary Action Button -->
+      <div>
+        <button id="retryNetworkBtn" class="w-full min-h-[44px] py-3 px-5 rounded-xl bg-[#191C1E] hover:bg-black active:scale-[0.99] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-sm">
+          <i class="fa-solid fa-rotate-right text-xs"></i>
+          <span>Try Again</span>
+        </button>
+      </div>
+
+      <!-- Minimal Direct Contact Options -->
+      <div class="pt-3 sm:pt-4 border-t border-[#E0E2EC] flex items-center justify-center gap-5 sm:gap-6 text-xs text-[#5C6470]">
+        <a href="tel:+919025136398" class="flex items-center gap-1.5 hover:text-[#2B5F8C] transition font-medium py-1">
+          <i class="fa-solid fa-phone text-[#2B5F8C] text-xs"></i>
+          <span>Call</span>
+        </a>
+        <span class="text-gray-300">&middot;</span>
+        <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-emerald-700 transition font-medium py-1">
+          <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       1. STICKY TOP NAVIGATION BAR (Desktop, Tablet, Mobile)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Identity -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg overflow-hidden border border-borderline bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:border-steel transition-colors">
+          <img src="logo.png" alt="STEGI Logo" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-lg tracking-wider text-obsidian leading-none">STEGI</span>
+          <span class="font-mono text-[10px] tracking-widest text-[#5C6470] mt-1">| DESIGNS &amp; BUILD</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (Centered) -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#44474E]">
+        <a href="#what-we-do" class="nav-link hover:text-obsidian py-1">What We Do</a>
+        <a href="#how-we-work" class="nav-link hover:text-obsidian py-1">How We Work</a>
+        <a href="#packages" class="nav-link hover:text-obsidian py-1">Packages</a>
+        <a href="#careers" class="nav-link hover:text-obsidian py-1">Careers</a>
+        <a href="#contact" class="nav-link hover:text-obsidian py-1">Contact</a>
+      </nav>
+
+      <!-- Desktop & Tablet Action CTAs -->
+      <div class="hidden sm:flex items-center gap-3 shrink-0">
+        <!-- Call Us Pill -->
+        <a href="tel:+919025136398" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-borderline bg-white hover:bg-gray-50 text-xs font-semibold text-obsidian transition-all shadow-sm hover:border-steel">
+          <i class="fa-solid fa-phone text-xs text-steel"></i>
+          <span>Call Us</span>
+        </a>
+
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs,%20I%20would%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-semibold transition-all shadow-sm">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- Start Project Button -->
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-obsidian hover:bg-black text-white text-xs font-semibold transition-all shadow-sm">
+          <span>Start Project</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Hamburger Button -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <a href="tel:+919025136398" class="sm:hidden p-2 rounded-lg border border-borderline bg-white text-steel">
+          <i class="fa-solid fa-phone text-sm"></i>
+        </a>
+        <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs" target="_blank" rel="noopener noreferrer" class="sm:hidden p-2 rounded-lg bg-whatsapp text-white">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" class="p-2.5 rounded-lg border border-borderline bg-white hover:bg-gray-50 text-obsidian focus:outline-none">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Slide-over Drawer Backdrop & Content -->
+  <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 z-50 w-full max-w-xs h-full bg-canvas border-l border-borderline p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-borderline">
+        <div class="flex items-center gap-2.5">
+          <img src="logo.png" alt="STEGI" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-8 h-8 rounded object-contain border border-borderline bg-white p-0.5" />
+          <span class="font-heading font-bold text-base tracking-wider text-obsidian">STEGI</span>
+        </div>
+        <button id="closeMobileMenuBtn" type="button" aria-label="Close Navigation Menu" class="w-9 h-9 rounded-lg border border-borderline flex items-center justify-center text-[#5C6470] hover:text-obsidian hover:bg-gray-100">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-4 mt-8 text-base font-medium text-obsidian">
+        <a href="#what-we-do" class="mobile-nav-link hover:text-steel py-2 border-b border-borderline/50">What We Do</a>
+        <a href="#how-we-work" class="mobile-nav-link hover:text-steel py-2 border-b border-borderline/50">How We Work</a>
+        <a href="#packages" class="mobile-nav-link hover:text-steel py-2 border-b border-borderline/50">Packages</a>
+        <a href="#careers" class="mobile-nav-link hover:text-steel py-2 border-b border-borderline/50">Careers</a>
+        <a href="#contact" class="mobile-nav-link hover:text-steel py-2 border-b border-borderline/50">Contact</a>
+      </nav>
+    </div>
+
+    <div class="space-y-3 pt-6 border-t border-borderline">
+      <a href="tel:+919025136398" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-borderline bg-white text-xs font-semibold text-obsidian shadow-sm">
+        <i class="fa-solid fa-phone text-steel"></i>
+        <span>Call: +91 90251 36398</span>
+      </a>
+      <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-whatsapp text-white text-xs font-semibold shadow-sm">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+        <span>Chat on WhatsApp</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-obsidian text-white text-xs font-semibold shadow-sm">
+        <span>Start Project Intake</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       2. HERO SECTION — From first sketch to finished structure.
+       ========================================================================= -->
+  <section class="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Copy Column -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Badge: STEGI DESIGNS & CONSTRUCTION (tactonic practice removed) -->
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-steel-border bg-white text-xs font-mono text-steel shadow-sm">
+            <img src="logo.png" alt="STEGI" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-4 h-4 rounded object-contain" />
+            <span class="tracking-wider uppercase font-semibold">STEGI DESIGNS &amp; CONSTRUCTION</span>
+          </div>
+
+          <!-- Hero Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-obsidian tracking-tight leading-[1.12]">
+            From first sketch to<br />
+            <span class="font-serif-italic font-normal text-steel">finished structure.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-[#44474E] max-w-xl leading-relaxed">
+            Chennai-based civil &amp; architectural engineering firm. Turning concepts into fully engineered, estimated, and buildable structures with uncompromising rigor.
+          </p>
+
+          <!-- Action Buttons Group -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#what-we-do" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-obsidian hover:bg-black text-white text-sm font-semibold transition-all shadow-sm">
+              <span>Explore What We Do</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-borderline bg-white hover:bg-gray-50 text-obsidian text-sm font-semibold transition-all shadow-sm hover:border-steel">
+              <span>Contact Us</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-steel"></i>
+            </a>
+
+            <a href="tel:+919025136398" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-borderline bg-white hover:bg-gray-50 text-obsidian text-sm font-semibold transition-all shadow-sm hover:border-steel">
+              <i class="fa-solid fa-phone text-xs text-steel"></i>
+              <span>Call Us</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Column: Website Landing Image (Contemporary Residence Design & Build) -->
+        <div class="lg:col-span-5">
+          <div class="border border-borderline rounded-2xl bg-white p-3.5 sm:p-4 shadow-lg space-y-3 group">
+            
+            <!-- Card Header: Project Identification -->
+            <div class="flex items-center justify-between border-b border-borderline pb-2.5 text-xs font-mono">
+              <span class="font-bold text-steel flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                PRJ // ARCHITECTURAL SHOWCASE
+              </span>
+              <span class="text-[#74777F] uppercase text-[11px]">RESIDENTIAL &middot; COMPLETED</span>
+            </div>
+
+            <!-- High-Resolution Landing Image -->
+            <div class="relative rounded-xl overflow-hidden aspect-[4/5] max-h-[460px] w-full bg-[#EFECE6] border border-borderline/80 shadow-inner">
+              <img 
+                src="images/hero-villa.jpg" 
+                alt="STEGI Contemporary Residence" 
+                loading="eager"
+                decoding="async"
+                onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70 pointer-events-none"></div>
+              
+              <!-- Overlay Metadata -->
+              <div class="absolute bottom-3 right-3 flex items-center text-white text-xs font-mono pointer-events-none">
+                <span class="px-2.5 py-1 rounded-md bg-steel/90 backdrop-blur-md text-[10px] uppercase font-bold tracking-wider">
+                  TURNKEY
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="flex items-center justify-between text-xs font-mono font-medium text-steel pt-1 px-1">
+              <span>CONTEMPORARY RESIDENCE</span>
+              <span class="text-[#5C6470]">VILLA SHOWCASE</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SECTION [ 01 ]: CORE CAPABILITIES — What We Do
+       ========================================================================= -->
+  <section id="what-we-do" class="py-20 border-t border-borderline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-6 space-y-2">
+          <div class="font-mono text-xs font-bold text-steel tracking-wider uppercase">[ 01 ] CORE CAPABILITIES</div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-obsidian tracking-tight">What We Do</h2>
+        </div>
+        <div class="md:col-span-6">
+          <p class="text-sm sm:text-base text-[#44474E] leading-relaxed">
+            Integrated architectural and structural engineering practice delivering precise technical deliverables from preliminary lines to physical handover.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Modular Capability Cards (Top 3 Cards + Bottom 2 Cards Centered) -->
+      <div class="space-y-6">
+        
+        <!-- Top Row: 3 Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- MOD.01 -->
+          <div class="tech-card border border-borderline rounded-2xl bg-canvas p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-steel">MOD.01 // DRAFTING</span>
+                <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+              </div>
+              <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-borderline/80 relative group/img bg-[#EFECE6] shadow-inner">
+                <img src="images/plan-drafting.jpg" alt="2D Drafting & Architectural Planning" loading="eager" decoding="async" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                <span class="absolute bottom-2.5 left-2.5 text-[10px] font-mono font-medium text-white px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/20 pointer-events-none">
+                  APPROVAL READY DRAWINGS
+                </span>
+              </div>
+              <h3 class="text-xl font-heading font-bold text-obsidian">2D Drafting &amp; Planning</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed">
+                Approval-ready municipal sanction sets, architectural floor plans, working elevations, and cross-sections in DWG, PDF, and DXF formats.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderline/70">
+              <span class="font-mono text-[11px] font-semibold text-steel">APPROVAL READY DRAWINGS</span>
+            </div>
+          </div>
+
+          <!-- MOD.02 -->
+          <div class="tech-card border border-borderline rounded-2xl bg-canvas p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-steel">MOD.02 // SPATIAL</span>
+                <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-cube"></i>
+                </div>
+              </div>
+              <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-borderline/80 relative group/img bg-[#EFECE6] shadow-inner">
+                <img src="images/3d-visualization.jpg" alt="3D Modeling & Visualization" loading="eager" decoding="async" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                <span class="absolute bottom-2.5 left-2.5 text-[10px] font-mono font-medium text-white px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/20 pointer-events-none">
+                  RENDER // 3D RESIDENTIAL BIM MODEL
+                </span>
+              </div>
+              <h3 class="text-xl font-heading font-bold text-obsidian">3D Modeling &amp; Visualization</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed">
+                BIM coordinated digital twins, architectural exterior/interior rendering, clash detection, and construction phase walk-throughs at LOD 300 / 350.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderline/70">
+              <span class="font-mono text-[11px] font-semibold text-steel">PHOTO-REALISTIC 4K RENDERS</span>
+            </div>
+          </div>
+
+          <!-- MOD.03 -->
+          <div class="tech-card border border-borderline rounded-2xl bg-canvas p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-steel">MOD.03 // ANALYSIS</span>
+                <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+              </div>
+              <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-borderline/80 relative group/img bg-[#EFECE6] shadow-inner">
+                <img src="images/structural-analysis.jpg" alt="Structural Design & Engineering Calculations" loading="eager" decoding="async" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                <span class="absolute bottom-2.5 left-2.5 text-[10px] font-mono font-medium text-white px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/20 pointer-events-none">
+                  CALC // IS 456 &amp; 800 STRUCTURAL DESIGN
+                </span>
+              </div>
+              <h3 class="text-xl font-heading font-bold text-obsidian">Structural Design</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed">
+                Code-compliant foundation, isolated footings, shear wall, beam, slab, and composite steel calculations computed strictly under IS 456 and IS 800 standards.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderline/70">
+              <span class="font-mono text-[11px] font-semibold text-steel">STAAD.PRO &amp; ETABS CALIBRATED</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: Last 2 Cards Centered -->
+        <div class="flex flex-col md:flex-row justify-center items-stretch gap-6">
+          
+          <!-- MOD.04 -->
+          <div class="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            <div class="tech-card border border-borderline rounded-2xl bg-canvas p-6 flex flex-col justify-between space-y-6 h-full">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-steel">MOD.04 // DETAILING</span>
+                  <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-pen-ruler"></i>
+                  </div>
+                </div>
+                <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-borderline/80 relative group/img bg-[#EFECE6] shadow-inner">
+                  <img src="images/structural-detailing.jpg" alt="Structural Drawings & BBS" loading="eager" decoding="async" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                  <span class="absolute bottom-2.5 left-2.5 text-[10px] font-mono font-medium text-white px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/20 pointer-events-none">
+                    SECT // REINFORCEMENT &amp; REBAR BBS
+                  </span>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-obsidian">Structural Drawings</h3>
+                <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed">
+                  Site-ready calculation sheets, anchorage nodes, rebar distribution schedules, and Bar Bending Schedules (BBS) engineered for zero-waste steel fabricators.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-borderline/70">
+                <span class="font-mono text-[11px] font-semibold text-steel">BAR BENDING SCHEDULES INCLUDED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOD.05 -->
+          <div class="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            <div class="tech-card border border-borderline rounded-2xl bg-canvas p-6 flex flex-col justify-between space-y-6 h-full">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-steel">MOD.05 // ESTIMATION</span>
+                  <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-calculator"></i>
+                  </div>
+                </div>
+                <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-borderline/80 relative group/img bg-[#EFECE6] shadow-inner">
+                  <img src="images/boq-estimation.jpg" alt="Construction Bill of Quantities BOQ" loading="eager" decoding="async" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                  <span class="absolute bottom-2.5 left-2.5 text-[10px] font-mono font-medium text-white px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/20 pointer-events-none">
+                    BOQ // GRANULAR QUANTITY TAKEOFF
+                  </span>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-obsidian">Bill of Quantities (BOQ)</h3>
+                <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed">
+                  Granular cost estimation and itemized material takeoff sheets categorizing concrete volumetric sums, steel tonnage, masonry units, and contractor milestones.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-borderline/70">
+                <span class="font-mono text-[11px] font-semibold text-steel">PREVENTING MATERIAL OVERRUNS</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. SECTION [ 02 ]: SEQUENCE & EXECUTION — How We Work
+       ========================================================================= -->
+  <section id="how-we-work" class="py-20 border-t border-borderline bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-6 space-y-2">
+          <div class="font-mono text-xs font-bold text-steel tracking-wider uppercase">[ 02 ] SEQUENCE &amp; EXECUTION</div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-obsidian tracking-tight">How We Work</h2>
+        </div>
+        <div class="md:col-span-6">
+          <p class="text-sm sm:text-base text-[#44474E] leading-relaxed">
+            A disciplined 5-stage sequential roadmap ensuring complete transparency, structural safety, and financial control before and during site build.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Sequential Phase Columns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        
+        <!-- Phase 01 -->
+        <div class="border border-borderline rounded-2xl bg-white p-5 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs text-steel font-bold">
+              <span>PHASE 01</span>
+              <span>STG.I</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-obsidian">Understand &amp; Plan</h3>
+            <p class="text-xs text-[#5C6470] leading-relaxed">
+              Requirement study, topographical soil analysis, spatial zoning, and preliminary 2D spatial layouts aligned with site orientation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderline text-[11px]">
+            <div class="font-mono uppercase text-[#74777F] text-[10px]">MILESTONE</div>
+            <div class="font-semibold text-obsidian mt-0.5">Concept Approval</div>
+          </div>
+        </div>
+
+        <!-- Phase 02 -->
+        <div class="border border-borderline rounded-2xl bg-white p-5 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs text-steel font-bold">
+              <span>PHASE 02</span>
+              <span>STG.II</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-obsidian">Design &amp; Document</h3>
+            <p class="text-xs text-[#5C6470] leading-relaxed">
+              Engineering structural computations, lateral seismic analysis, foundation modeling, and fully annotated municipal blueprints.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderline text-[11px]">
+            <div class="font-mono uppercase text-[#74777F] text-[10px]">MILESTONE</div>
+            <div class="font-semibold text-obsidian mt-0.5">Approved Structural Calc</div>
+          </div>
+        </div>
+
+        <!-- Phase 03 -->
+        <div class="border border-borderline rounded-2xl bg-white p-5 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs text-steel font-bold">
+              <span>PHASE 03</span>
+              <span>STG.III</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-obsidian">Visualise</h3>
+            <p class="text-xs text-[#5C6470] leading-relaxed">
+              3D dimensional spatial modeling and geometry verification to test, review, and approve every joint before breaking ground.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderline text-[11px]">
+            <div class="font-mono uppercase text-[#74777F] text-[10px]">MILESTONE</div>
+            <div class="font-semibold text-obsidian mt-0.5">3D Spatial Signoff</div>
+          </div>
+        </div>
+
+        <!-- Phase 04 -->
+        <div class="border border-borderline rounded-2xl bg-white p-5 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs text-steel font-bold">
+              <span>PHASE 04</span>
+              <span>STG.IV</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-obsidian">Estimate</h3>
+            <p class="text-xs text-[#5C6470] leading-relaxed">
+              Transparent, non-negotiable BOQ preparation with itemized contractor benchmarks, material specs, and procurement schedules.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderline text-[11px]">
+            <div class="font-mono uppercase text-[#74777F] text-[10px]">MILESTONE</div>
+            <div class="font-semibold text-obsidian mt-0.5">Comprehensive BOQ</div>
+          </div>
+        </div>
+
+        <!-- Phase 05 -->
+        <div class="border border-borderline rounded-2xl bg-white p-5 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs text-steel font-bold">
+              <span>PHASE 05</span>
+              <span>STG.V</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-obsidian">Build &amp; Supervise</h3>
+            <p class="text-xs text-[#5C6470] leading-relaxed">
+              Turnkey construction oversight, regular shuttering and rebar inspections, and strict adherence to structural codes on site.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderline text-[11px]">
+            <div class="font-mono uppercase text-[#74777F] text-[10px]">MILESTONE</div>
+            <div class="font-semibold text-obsidian mt-0.5">Occupancy Handover</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. SECTION [ 03 ]: CURATED SCOPES & ENGAGEMENT — Service Packages
+       ========================================================================= -->
+  <section id="packages" class="py-20 border-t border-borderline bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-7 space-y-2">
+          <div class="font-mono text-xs font-bold text-steel tracking-wider uppercase">[ 03 ] OUR PACKAGES</div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-obsidian tracking-tight">Packages Built Around Your Home</h2>
+          <p class="text-sm font-medium text-[#44474E]">
+            Choose the stage you need, from planning and visualisation to a fully managed build.
+          </p>
+        </div>
+        <div class="md:col-span-5">
+          <p class="text-sm sm:text-base text-[#44474E] leading-relaxed">
+            Each package includes everything in the one before it. You don’t have to take a full package — standalone services are also available on request.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Tier Package Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- 1. Basic Package -->
+        <div class="border border-borderline rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm hover:border-steel/60 transition-colors">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-[#74777F]">PACKAGE 01</span>
+              <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center">
+                <i class="fa-solid fa-layer-group text-sm"></i>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-heading font-bold text-obsidian">Basic Package</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] font-medium mt-1">Plan and visualise your home</p>
+            </div>
+
+            <div class="space-y-4 pt-3 border-t border-borderline text-xs">
+              
+              <!-- 2D House Plan -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-obsidian uppercase">2D House Plan</span>
+                  <span class="text-[10px] font-mono text-[#5C6470]">Floor-wise layouts</span>
+                </div>
+                <ul class="space-y-1.5 text-[#44474E]">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Floor-wise plans for every level</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- 3D Modelling -->
+              <div class="space-y-1.5 pt-2 border-t border-borderline/60">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-obsidian uppercase">3D Modelling</span>
+                  <span class="text-[10px] font-mono text-[#5C6470]">See before it is built</span>
+                </div>
+                <ul class="space-y-1.5 text-[#44474E]">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Front elevation</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>3D plan</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>3D walkthrough video</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a href="#contact" onclick="var el=document.getElementById('enqService');if(el){el.value='Basic Package';}" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg border border-borderline bg-canvas hover:bg-gray-100 text-obsidian text-xs font-semibold transition hover:border-steel shadow-sm text-center">
+              <i class="fa-regular fa-file-lines text-steel"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs%20%26%20Construction%2C%0A%0AI%20would%20like%20to%20enquire%20about%20the%20*Basic%20Package*%20for%20my%20home%3A%0A%0A*Package%3A*%20Basic%20Package%0A*Focus%3A*%20Plan%20and%20visualise%20your%20home%0A%0A*Included%20Deliverables%3A*%0A%E2%9C%93%202D%20House%20Plan%20(Floor-wise%20layouts%20for%20every%20level)%0A%E2%9C%93%203D%20Modelling%20(See%20before%20it%20is%20built)%3A%0A%20%20%E2%80%A2%20Front%20elevation%0A%20%20%E2%80%A2%203D%20plan%0A%20%20%E2%80%A2%203D%20walkthrough%20video%0A%0APlease%20let%20me%20know%20the%20pricing%2C%20timeline%2C%20and%20next%20steps%20for%20my%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-semibold transition shadow-sm text-center">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Standard Package (Middle) -->
+        <div class="border border-borderline rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm hover:border-steel/60 transition-colors">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-steel">PACKAGE 02</span>
+              <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center">
+                <i class="fa-solid fa-shield-halved text-sm"></i>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-heading font-bold text-obsidian">Standard Package</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] font-medium mt-1">Design, drawings and cost estimate, ready for approval</p>
+            </div>
+
+            <!-- Note -->
+            <div class="p-2.5 rounded-lg bg-steel-light/70 border border-steel-border/50 text-[11px] font-mono text-steel">
+              Everything in Basic, plus structural design and estimation.
+            </div>
+
+            <div class="space-y-4 pt-1 border-t border-borderline text-xs">
+              
+              <!-- Structural Design -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-obsidian uppercase">Structural Design</span>
+                  <span class="text-[10px] font-mono text-[#5C6470]">Safe, code-compliant</span>
+                </div>
+                <ul class="space-y-1.5 text-[#44474E]">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Design and analysis of foundations, columns, beams and slabs</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Structural drawings and calculation sheets</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Structural stability certificate for approval</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Support for approval queries and corrections</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Estimation (BOQ) -->
+              <div class="space-y-1.5 pt-2 border-t border-borderline/60">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-obsidian uppercase">Estimation (BOQ)</span>
+                  <span class="text-[10px] font-mono text-[#5C6470]">Know needs upfront</span>
+                </div>
+                <ul class="space-y-1.5 text-[#44474E]">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Quantity estimation of construction materials</span>
+                  </li>
+                  <li class="text-[11px] text-[#74777F] italic pl-5.5">
+                    (Excludes electrical and plumbing work)
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a href="#contact" onclick="var el=document.getElementById('enqService');if(el){el.value='Standard Package';}" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg border border-borderline bg-canvas hover:bg-gray-100 text-obsidian text-xs font-semibold transition hover:border-steel shadow-sm text-center">
+              <i class="fa-regular fa-file-lines text-steel"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs%20%26%20Construction%2C%0A%0AI%20would%20like%20to%20enquire%20about%20the%20*Standard%20Package*%20for%20my%20home%3A%0A%0A*Package%3A*%20Standard%20Package%0A*Focus%3A*%20Design%2C%20drawings%20and%20cost%20estimate%2C%20ready%20for%20approval%0A*Scope%20Note%3A*%20Everything%20in%20Basic%2C%20plus%20structural%20design%20and%20estimation.%0A%0A*Included%20Deliverables%3A*%0A%E2%9C%93%202D%20House%20Plan%3A%20Floor-wise%20layouts%20for%20every%20level%0A%E2%9C%93%203D%20Modelling%3A%20Front%20elevation%2C%203D%20plan%20%26%203D%20walkthrough%20video%0A%E2%9C%93%20Structural%20Design%20(Safe%2C%20code-compliant)%3A%0A%20%20%E2%80%A2%20Design%20and%20analysis%20of%20foundations%2C%20columns%2C%20beams%20and%20slabs%0A%20%20%E2%80%A2%20Structural%20drawings%20and%20calculation%20sheets%0A%20%20%E2%80%A2%20Structural%20stability%20certificate%20for%20approval%0A%20%20%E2%80%A2%20Support%20for%20approval%20queries%20and%20corrections%0A%E2%9C%93%20Estimation%20(BOQ)%3A%0A%20%20%E2%80%A2%20Quantity%20estimation%20of%20construction%20materials%0A%20%20%E2%80%A2%20(Excludes%20electrical%20and%20plumbing%20work)%0A%0APlease%20share%20the%20quote%2C%20approval%20drawings%20process%2C%20and%20turnaround%20time%20for%20my%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-semibold transition shadow-sm text-center">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Premium Package (Right — Featured & All-Inclusive) -->
+        <div class="relative border-2 border-steel rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-md hover:shadow-lg transition-all">
+          
+          <!-- Pill Badge -->
+          <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2">
+            <span class="px-3.5 py-1 rounded-full bg-steel text-white font-mono text-[10px] font-bold tracking-wider uppercase shadow-sm">
+              MOST COMPLETE
+            </span>
+          </div>
+
+          <div class="space-y-4 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-steel">PACKAGE // ALL-INCLUSIVE</span>
+              <div class="w-8 h-8 rounded-lg bg-steel-light text-steel flex items-center justify-center">
+                <i class="fa-solid fa-sparkles text-sm text-steel"></i>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-heading font-bold text-obsidian">Premium Package</h3>
+              <p class="text-xs sm:text-sm text-[#44474E] font-medium mt-1">Complete service from design to key handover</p>
+            </div>
+
+            <!-- Note -->
+            <div class="p-2.5 rounded-lg bg-steel-light/70 border border-steel-border/50 text-[11px] font-mono text-steel">
+              Everything in Standard, plus turnkey construction.
+            </div>
+
+            <div class="space-y-4 pt-1 border-t border-borderline text-xs">
+              
+              <!-- Standard Base Inclusions -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-obsidian uppercase">Included from Standard</span>
+                </div>
+                <ul class="space-y-1.5 text-[#44474E]">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>2D house plans &amp; 3D walkthrough video</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Structural engineering &amp; stability certificate</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Comprehensive BOQ material takeoff</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Turnkey Construction -->
+              <div class="space-y-1.5 pt-2 border-t border-borderline/60">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold text-steel uppercase">Turnkey Construction</span>
+                  <span class="text-[10px] font-mono text-[#5C6470]">Bhoomi Pooja to Handover</span>
+                </div>
+                <ul class="space-y-1.5 text-obsidian font-medium">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-steel shrink-0 mt-0.5"></i>
+                    <span>Construction of the designed structure, managed end to end</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a href="#contact" onclick="var el=document.getElementById('enqService');if(el){el.value='Premium Package';}" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-obsidian hover:bg-black text-white text-xs font-bold transition shadow-sm text-center">
+              <i class="fa-regular fa-file-lines text-white/80"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs%20%26%20Construction%2C%0A%0AI%20would%20like%20to%20enquire%20about%20the%20*Premium%20Package%20(Most%20Complete)*%20for%20my%20home%3A%0A%0A*Package%3A*%20Premium%20Package%20%2F%2F%20All-Inclusive%0A*Focus%3A*%20Complete%20service%20from%20design%20to%20key%20handover%0A*Scope%20Note%3A*%20Everything%20in%20Standard%2C%20plus%20turnkey%20construction.%0A%0A*Included%20Deliverables%3A*%0A%E2%9C%93%202D%20House%20Plan%3A%20Floor-wise%20layouts%20for%20every%20level%0A%E2%9C%93%203D%20Modelling%3A%20Front%20elevation%2C%203D%20plan%20%26%203D%20walkthrough%20video%0A%E2%9C%93%20Structural%20Design%3A%20Safe%2C%20code-compliant%20foundation%2C%20columns%2C%20beams%20%26%20slabs%20engineering%20calculation%20sheets%20%26%20stability%20certificate%20for%20approval%0A%E2%9C%93%20Estimation%20(BOQ)%3A%20Granular%20quantity%20estimation%20of%20construction%20materials%0A%E2%9C%93%20Turnkey%20Construction%3A%0A%20%20%E2%80%A2%20Construction%20of%20the%20designed%20structure%2C%20managed%20end%20to%20end%0A%20%20%E2%80%A2%20From%20Bhoomi%20Pooja%20to%20key%20handover%0A%0APlease%20share%20details%20on%20turnkey%20cost%20estimation%2C%20execution%20timeline%2C%20and%20site%20consultation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-bold uppercase tracking-wider transition shadow-md hover:shadow-lg text-center">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Particular Service Banner (Clean Card matching STEGI theme) -->
+      <div class="border border-borderline rounded-2xl bg-white p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          
+          <div class="lg:col-span-8 space-y-2">
+            <div class="flex items-center gap-2 text-steel font-mono text-xs font-bold uppercase">
+              <i class="fa-solid fa-screwdriver-wrench text-xs"></i>
+              <span>PARTICULAR SERVICE REQUIREMENT</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-heading font-bold text-obsidian tracking-tight">
+              Need a particular service?
+            </h3>
+            <p class="text-xs sm:text-sm text-[#44474E] leading-relaxed max-w-2xl">
+              You don’t have to take a full package. Select the service you need and describe your requirement — 2D house plan, 3D modelling, structural design, estimation (BOQ), or turnkey construction.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:justify-end gap-3">
+            <a href="#contact" onclick="var el=document.getElementById('enqService');if(el){el.value='Particular Service';}" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-borderline bg-white hover:bg-gray-50 text-obsidian text-xs font-semibold uppercase tracking-wider transition hover:border-steel">
+              <i class="fa-regular fa-file-lines text-steel"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs%20%26%20Construction%2C%0A%0AI%20would%20like%20to%20enquire%20about%20a%20*Particular%20Service*%20for%20my%20project%3A%0A%0A*Services%20Needed%3A*%20%5B2D%20House%20Plan%20%2F%203D%20Walkthrough%20%2F%20Structural%20Design%20%2F%20Estimation%20(BOQ)%20%2F%20Turnkey%20Construction%5D%0A%0APlease%20get%20in%20touch%20with%20me%20regarding%20my%20requirement." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-semibold uppercase tracking-wider transition shadow-sm group">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. SECTION [ 04 ]: CAREER OPPORTUNITIES — Careers at Stegi
+       ========================================================================= -->
+  <section id="careers" class="py-20 border-t border-borderline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-6 space-y-2">
+          <div class="font-mono text-xs font-bold text-steel tracking-wider uppercase">[ 04 ] CAREER OPPORTUNITIES</div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-obsidian tracking-tight">Careers at Stegi</h2>
+          <p class="text-sm font-medium text-steel">Build the future with us.</p>
+        </div>
+        <div class="md:col-span-6">
+          <p class="text-sm sm:text-base text-[#44474E] leading-relaxed">
+            We are always looking for passionate civil engineers, structural draftsmen, and architects to join our team practice.
+          </p>
+        </div>
+      </div>
+
+      <!-- Application Container -->
+      <div class="border border-borderline rounded-3xl bg-canvas p-6 sm:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left Column Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-bold text-steel uppercase tracking-wider">CAREERS</span>
+              <h3 class="text-2xl font-heading font-bold text-obsidian">Join Our Team</h3>
+              <p class="text-sm text-[#44474E] leading-relaxed">
+                We are always seeking talented structural engineers, civil draftsmen, BIM modelers, and on-site project engineers who appreciate technical discipline, rigor, and craft. Tell us about your background or share your portfolio.
+              </p>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-[#44474E]">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-steel mt-0.5"></i>
+                <span>Direct review by lead structural engineering team</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-clock text-steel mt-0.5"></i>
+                <span>Responses and technical reviews within 3 to 5 business days</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-envelope text-steel mt-0.5"></i>
+                <span>Prefer email? Write directly to <strong class="text-obsidian font-mono">stegi.designs@gmail.com</strong></span>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-steel-light border border-steel-border text-xs font-mono text-steel">
+                <i class="fa-solid fa-at"></i>
+                <span>EMAIL DIRECT: STEGI.DESIGNS@GMAIL.COM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column Application Form -->
+          <div class="lg:col-span-7">
+            <form id="careerForm" action="https://formsubmit.co/stegi.designs@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-4">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" value="[STEGI Career Application] New Submission" />
+              <input type="hidden" name="_template" value="table" />
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <div>
+                  <label for="careerName" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">FULL NAME *</label>
+                  <input type="text" id="careerName" name="Full Name" required placeholder="e.g. Anandha Kumar" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+                </div>
+
+                <div>
+                  <label for="careerEmail" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">EMAIL ADDRESS *</label>
+                  <input type="email" id="careerEmail" name="Email Address" required placeholder="anand@domain.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+                </div>
+
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <div>
+                  <label for="careerPhone" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">CONTACT PHONE *</label>
+                  <input type="tel" id="careerPhone" name="Contact Phone" required placeholder="+91 98400 00000" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+                </div>
+
+                <div>
+                  <label for="careerDiscipline" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">DISCIPLINE / EXPERTISE *</label>
+                  <select id="careerDiscipline" name="Discipline / Expertise" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian transition">
+                    <option value="" disabled selected>Select primary area</option>
+                    <option value="Structural Engineering (IS 456 & 800)">Structural Engineering (IS 456 &amp; 800)</option>
+                    <option value="2D Drafting & Municipal Blueprints">2D Drafting &amp; Municipal Blueprints</option>
+                    <option value="3D BIM & Architectural Visualization">3D BIM &amp; Architectural Visualization</option>
+                    <option value="Site Execution & Quality Control">Site Execution &amp; Quality Control</option>
+                    <option value="Quantity Surveying & BOQ">Quantity Surveying &amp; BOQ</option>
+                    <option value="Internship / Graduate Trainee">Internship / Graduate Trainee</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <!-- Real File Upload Drag & Drop Box -->
+              <div>
+                <label class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">
+                  CURRICULUM VITAE &amp; PORTFOLIO *
+                </label>
+                
+                <!-- Hidden Real File Input -->
+                <input 
+                  type="file" 
+                  id="careerFileInput" 
+                  name="attachment"
+                  accept=".pdf,.doc,.docx,.dwg" 
+                  class="hidden" 
+                />
+
+                <!-- Interactive Dropzone Box -->
+                <div 
+                  id="careerDropzone" 
+                  class="cursor-pointer border-2 border-dashed border-[#B0B8C4] rounded-xl bg-white p-5 text-center transition-all duration-200 hover:border-steel hover:bg-gray-50"
+                >
+                  <!-- Empty Prompt State -->
+                  <div id="dropzonePrompt" class="flex flex-col items-center justify-center space-y-1.5 py-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-steel mb-1"></i>
+                    <p class="text-sm text-obsidian font-medium">
+                      <span class="text-steel font-semibold underline underline-offset-2">Click to browse</span> or drag files here
+                    </p>
+                    <p class="font-mono text-[10px] text-[#74777F] uppercase tracking-wider">
+                      PDF, DOC, DWG UP TO 25MB
+                    </p>
+                  </div>
+
+                  <!-- Selected File Preview State (Hidden by default, shown when file selected) -->
+                  <div id="dropzoneFilePreview" class="hidden items-center justify-between p-2.5 rounded-lg bg-steel-light/40 border border-steel-border">
+                    <div class="flex items-center gap-3 text-left">
+                      <div class="w-10 h-10 rounded-lg bg-steel text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                      </div>
+                      <div>
+                        <div class="text-sm font-semibold text-obsidian flex items-center gap-2">
+                          <span id="previewFileName" class="truncate max-w-[180px] sm:max-w-xs">filename.pdf</span>
+                          <span class="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                            <i class="fa-solid fa-check text-[9px]"></i> Ready
+                          </span>
+                        </div>
+                        <div id="previewFileSize" class="font-mono text-xs text-[#5C6470] mt-0.5">
+                          1.8 MB &middot; Click to change file
+                        </div>
+                      </div>
+                    </div>
+
+                    <button 
+                      type="button" 
+                      id="removeFileBtn" 
+                      title="Remove file" 
+                      class="w-8 h-8 rounded-full border border-borderline hover:border-red-400 hover:bg-red-50 hover:text-red-600 text-[#74777F] flex items-center justify-center transition"
+                    >
+                      <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3 rounded-lg bg-obsidian hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-sm">
+                  <span>Submit Application &amp; CV</span>
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. SECTION [ 05 ]: COMMUNICATION & INTAKE — Tell Us About Your Project
+       (User requested: Location change to Contact, Street address removed only)
+       ========================================================================= -->
+  <section id="contact" class="py-20 border-t border-borderline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-6 space-y-2">
+          <div class="font-mono text-xs font-bold text-steel tracking-wider uppercase">[ 05 ] COMMUNICATION &amp; INTAKE</div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-obsidian tracking-tight">Tell Us About Your Project</h2>
+        </div>
+        <div class="md:col-span-6">
+          <p class="text-sm sm:text-base text-[#44474E] leading-relaxed">
+            Initiate consultation for structural drawings, planning permissions, architectural modeling, or turnkey construction.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Grid: Left Studio Contact Card & Right Intake Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Contact Card (Address removed, renamed to Contact) -->
+        <div class="lg:col-span-4 border border-borderline rounded-2xl bg-canvas p-6 sm:p-7 space-y-6 shadow-sm">
+          
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-steel uppercase tracking-wider">CONTACT</span>
+            <h3 class="text-xl font-heading font-bold text-obsidian">STEGI Designs &amp; Construction</h3>
+          </div>
+
+          <!-- Direct Line / Phone -->
+          <div class="space-y-1 pt-2">
+            <div class="font-mono text-[10px] font-bold text-[#74777F] uppercase tracking-wider">DIRECT LINE / WHATSAPP</div>
+            <a href="tel:+919025136398" class="text-base font-semibold text-obsidian hover:text-steel flex items-center gap-2 group transition">
+              <i class="fa-solid fa-phone text-xs text-steel group-hover:scale-110 transition-transform"></i>
+              <span>+91 90251 36398</span>
+            </a>
+          </div>
+
+          <!-- Direct Email -->
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] font-bold text-[#74777F] uppercase tracking-wider">DIRECT INQUIRIES</div>
+            <a href="mailto:stegi.designs@gmail.com" class="text-sm font-semibold text-obsidian hover:text-steel flex items-center gap-2 group transition break-all">
+              <i class="fa-solid fa-envelope text-xs text-steel group-hover:scale-110 transition-transform"></i>
+              <span>stegi.designs@gmail.com</span>
+            </a>
+          </div>
+
+          <!-- WhatsApp Direct Chat Button -->
+          <div class="pt-2">
+            <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs,%20I%20would%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold text-xs shadow-sm transition">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp Direct Chat</span>
+              </div>
+              <span class="font-mono text-[10px] tracking-wider uppercase opacity-90">INSTANT CONNECT &rarr;</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Intake Form -->
+        <div class="lg:col-span-8 border border-borderline rounded-2xl bg-canvas p-6 sm:p-8 shadow-sm">
+          <form id="enquiryForm" action="https://formsubmit.co/stegi.designs@gmail.com" method="POST" class="space-y-4">
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_subject" value="[STEGI Project Enquiry] New Submission" />
+            <input type="hidden" name="_template" value="table" />
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="enqName" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">FULL NAME *</label>
+                <input type="text" id="enqName" name="Full Name" required placeholder="e.g. Ar. Sundaramurthy" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+              </div>
+
+              <div>
+                <label for="enqPhone" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">PHONE / WHATSAPP *</label>
+                <input type="tel" id="enqPhone" name="Phone / WhatsApp" required placeholder="+91 90000 00000" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="enqEmail" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">EMAIL ADDRESS</label>
+                <input type="email" id="enqEmail" name="Email Address" placeholder="client@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition" />
+              </div>
+
+              <div>
+                <label for="enqService" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">REQUIRED SERVICE *</label>
+                <select id="enqService" name="Required Service" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian transition">
+                  <option value="" disabled selected>Select capability / package</option>
+                  <option value="Basic Package">Basic Package (2D House Plan + 3D Modelling)</option>
+                  <option value="Premium Package">Premium Package (Complete Design to Turnkey Handover)</option>
+                  <option value="Standard Package">Standard Package (Basic + Structural Design &amp; BOQ)</option>
+                  <option value="Particular Service">Particular Service (Custom Selection)</option>
+                  <option value="2D House Plan">2D House Plan &amp; Floor Layouts</option>
+                  <option value="3D Modelling">3D Modelling &amp; Walkthrough Video</option>
+                  <option value="Structural Design">Structural Design &amp; Detailing (IS 456 / 800)</option>
+                  <option value="BOQ & Cost Estimation">BOQ &amp; Cost Estimation</option>
+                  <option value="Turnkey Construction">Turnkey Construction &amp; Execution</option>
+                  <option value="Other / Custom Scope">Other / Custom Scope</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="enqMessage" class="block text-xs font-mono font-bold text-[#44474E] uppercase mb-1">PROJECT SCOPE &amp; SITE DETAILS *</label>
+              <textarea id="enqMessage" name="Project Scope & Site Details" rows="4" required placeholder="Specify plot dimensions, built-up area (sq.ft), project type (residential / commercial), and current phase..." class="w-full px-3.5 py-2.5 rounded-lg border border-borderline bg-white text-sm text-obsidian placeholder-gray-400 transition"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
+              <span class="text-xs text-[#5C6470] font-mono">Response within 24 business hours.</span>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3 rounded-lg bg-obsidian hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-sm">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. FOOTER SECTION
+       (User requested: remove Chennai practice, remove ISO num, add Insta profile link)
+       ========================================================================= -->
+  <footer class="mt-auto border-t border-borderline bg-canvas pt-14 pb-12 text-sm text-[#44474E]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Col 1: Brand Info -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg overflow-hidden border border-borderline bg-white flex items-center justify-center p-0.5 shadow-sm">
+              <img src="logo.png" alt="STEGI Logo" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=(this.getAttribute('src').startsWith('/')?this.getAttribute('src').slice(1):'/'+this.getAttribute('src'));}" class="w-full h-full object-contain" />
+            </div>
+            <div class="flex flex-col">
+              <span class="font-heading font-bold text-base tracking-wider text-obsidian leading-none">STEGI</span>
+              <span class="font-mono text-[9px] tracking-widest text-[#5C6470] mt-1">DESIGNS &amp; CONSTRUCTION</span>
+            </div>
+          </div>
+          <p class="text-xs text-[#5C6470] max-w-sm leading-relaxed">
+            Modernist architectural and structural engineering practice delivering precise technical deliverables from preliminary lines to physical handover.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="md:col-span-3 space-y-2">
+          <div class="font-mono text-xs font-bold text-obsidian uppercase tracking-wider">PRACTICE</div>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="#what-we-do" class="hover:text-steel transition">What We Do</a></li>
+            <li><a href="#how-we-work" class="hover:text-steel transition">How We Work</a></li>
+            <li><a href="#careers" class="hover:text-steel transition">Careers at Stegi</a></li>
+            <li><a href="#packages" class="hover:text-steel transition">Service Packages</a></li>
+            <li><a href="#contact" class="hover:text-steel transition">Contact &amp; Inquiries</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Direct Inquiries & Social Link -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-mono text-xs font-bold text-obsidian uppercase tracking-wider">DIRECT CONNECT</div>
+          <div class="space-y-2 text-xs">
+            <div>
+              <span class="text-[#74777F]">Phone: </span>
+              <a href="tel:+919025136398" class="font-semibold text-obsidian hover:text-steel">+91 90251 36398</a>
+            </div>
+            <div>
+              <span class="text-[#74777F]">Email: </span>
+              <a href="mailto:stegi.designs@gmail.com" class="font-semibold text-obsidian hover:text-steel">stegi.designs@gmail.com</a>
+            </div>
+            
+            <!-- Instagram Profile Link with handle stegi_designs -->
+            <div class="pt-1">
+              <a href="https://www.instagram.com/stegi_designs?srtk=OG14eDlyMjNhYm01" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-borderline bg-white hover:bg-gray-50 text-obsidian hover:text-steel text-xs font-medium transition shadow-sm">
+                <i class="fa-brands fa-instagram text-rose-600 text-sm"></i>
+                <span class="font-mono">stegi_designs</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#74777F]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright & Bottom Bar (Chennai practice and ISO num removed) -->
+      <div class="pt-8 border-t border-borderline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#74777F] font-mono">
+        <div>&copy; 2025 STEGI Designs &amp; Construction. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#what-we-do" class="hover:text-steel">Capabilities</a>
+          <span>&middot;</span>
+          <a href="#packages" class="hover:text-steel">Packages</a>
+          <span>&middot;</span>
+          <a href="#contact" class="hover:text-steel">Contact</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       9. RESPONSIVE MOBILE QUICK BOTTOM BAR (Phone, WhatsApp, Inquire)
+       ========================================================================= -->
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderline p-2.5 flex items-center justify-around gap-2 shadow-lg">
+    <a href="tel:+919025136398" class="flex-1 py-2 rounded-lg border border-borderline bg-canvas text-obsidian text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+      <i class="fa-solid fa-phone text-steel"></i>
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/919025136398?text=Hello%20STEGI%20Designs" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-lg bg-whatsapp text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+      <i class="fa-brands fa-whatsapp text-sm"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#contact" class="py-2 px-3 rounded-lg bg-obsidian text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm">
+      <i class="fa-solid fa-paper-plane text-[10px]"></i>
+      <span>Inquire</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   STEGI Designs & Construction - Architectural Vellum Theme
+   Designed to mirror Google Stitch prototype with precision engineering rigor
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;1,400;1,500&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --color-canvas: #FBF9F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F4F6;
+  --color-text-primary: #191C1E;
+  --color-text-secondary: #5C6470;
+  --color-text-muted: #74777F;
+  --color-border: #E0E2EC;
+  --color-border-subtle: #ECEEF4;
+  --color-steel-blue: #2B5F8C;
+  --color-steel-blue-dark: #1E4466;
+  --color-steel-blue-light: #EBF2F8;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #20BD5A;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--color-canvas);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Typography Classes */
+.font-sans {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-heading {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-serif-italic {
+  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.font-mono-tech {
+  font-family: 'Space Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C7C5;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2B5F8C;
+}
+
+/* Architectural Grid Pattern for Hero Blueprint & Backgrounds */
+.blueprint-grid {
+  background-color: #F8FAFC;
+  background-image: 
+    linear-gradient(to right, rgba(43, 95, 140, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 95, 140, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-grid-fine {
+  background-color: #FDFEFF;
+  background-image: 
+    linear-gradient(to right, rgba(43, 95, 140, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 95, 140, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Nav Link Hover States */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-steel-blue);
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Technical Card Hover Effects */
+.tech-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tech-card:hover {
+  border-color: #2B5F8C;
+  box-shadow: 0 10px 25px -5px rgba(43, 95, 140, 0.08), 0 8px 10px -6px rgba(43, 95, 140, 0.04);
+}
+
+/* Modal Helper Without Tailwind CSS Conflict */
+.modal-overlay {
+  display: none;
+}
+
+.modal-overlay.is-active {
+  display: flex !important;
+}
+
+#dropzoneFilePreview:not(.hidden) {
+  display: flex !important;
+}
+
+/* Smooth Focus Ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2B5F8C !important;
+  box-shadow: 0 0 0 3px rgba(43, 95, 140, 0.15);
+}
+
+/* Skeleton Shimmer & Blueprint Animation */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.4) 20%,
+    rgba(255, 255, 255, 0.7) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 1.8s infinite;
+  content: '';
+}
+
+#skeletonScreen.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-out;
+}
+
+#offlineOverlay:not(.hidden) {
+  display: flex !important;
+}

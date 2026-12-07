@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: #FBF9F5;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>404 — Blueprint Not Found | STEGI Designs &amp; Construction</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+
+  <!-- Critical Inline CSS: Prevents white flash on load across Mobile, Tablet & Desktop -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #FBF9F5 !important;
+      color: #191C1E;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FBF9F5',
+            surface: '#FFFFFF',
+            obsidian: '#191C1E',
+            steel: '#2B5F8C',
+            'steel-light': '#EBF2F8',
+            'steel-border': '#D8E2EC',
+            borderline: '#E0E2EC',
+            whatsapp: '#25D366'
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-canvas text-obsidian font-sans flex flex-col justify-between selection:bg-steel-light selection:text-steel relative" style="background-color: #FBF9F5;">
+
+  <!-- Blueprint Background Grid -->
+  <div class="absolute inset-0 blueprint-grid opacity-50 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 border-b border-borderline bg-white/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
+      <div class="w-8 h-8 rounded-lg overflow-hidden border border-borderline bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:border-steel transition">
+        <img src="logo.png" alt="STEGI Logo" class="w-full h-full object-contain" />
+      </div>
+      <div>
+        <span class="font-heading font-bold text-xs sm:text-sm tracking-wider text-obsidian block leading-none">STEGI</span>
+        <span class="font-mono text-[8px] sm:text-[9px] tracking-widest text-[#5C6470]">DESIGNS &amp; CONSTRUCTION</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-steel-light border border-steel-border text-steel text-[10px] sm:text-xs font-mono">
+      <span>FAULT DIAGNOSTIC</span>
+    </div>
+  </header>
+
+  <!-- Main Error Card -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center space-y-6 sm:space-y-8 flex-grow flex flex-col justify-center items-center w-full">
+    
+    <!-- Large 404 with Architectural Badge -->
+    <div class="relative">
+      <div class="text-6xl sm:text-8xl lg:text-9xl font-mono font-bold tracking-tighter text-steel/20 select-none">
+        404
+      </div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-borderline flex items-center justify-center shadow-lg text-rose-600">
+          <i class="fa-solid fa-triangle-exclamation text-xl sm:text-2xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="space-y-2 sm:space-y-3 px-2">
+      <span class="font-mono text-[10px] sm:text-xs font-bold text-steel uppercase tracking-widest">[ HTTP // 404 NOT FOUND ]</span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-obsidian tracking-tight">
+        Blueprint Route Not Found
+      </h1>
+      <p class="text-xs sm:text-sm md:text-base text-[#44474E] max-w-lg leading-relaxed mx-auto">
+        The requested architectural URL or specification sheet does not exist in our active practice registry. It may have been relocated or archived.
+      </p>
+    </div>
+
+    <!-- Diagnostic Details Box -->
+    <div class="w-full max-w-md p-3.5 sm:p-4 rounded-xl border border-borderline bg-white shadow-sm text-left text-xs font-mono space-y-2 text-[#5C6470]">
+      <div class="flex justify-between border-b border-borderline/60 pb-1.5">
+        <span>STATUS:</span>
+        <span class="text-rose-600 font-bold">ROUTE_UNRESOLVED</span>
+      </div>
+      <div class="flex justify-between border-b border-borderline/60 pb-1.5">
+        <span>SPECIFICATION:</span>
+        <span>INDEX_PRIMARY_ONLY</span>
+      </div>
+      <div class="flex justify-between">
+        <span>PRACTICE SUPPORT:</span>
+        <span class="text-steel font-bold">+91 90251 36398</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons: Responsive Stacking for Mobile, inline on Tablet/Desktop -->
+    <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full max-w-md">
+      <a
+        href="index.html"
+        class="w-full min-h-[44px] py-3 px-5 rounded-xl bg-obsidian hover:bg-black active:scale-[0.99] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow transition"
+      >
+        <i class="fa-solid fa-house text-xs"></i>
+        <span>Return to Home</span>
+      </a>
+
+      <a
+        href="tel:+919025136398"
+        class="w-full min-h-[44px] py-3 px-5 rounded-xl border border-borderline bg-white hover:bg-gray-50 text-obsidian text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+      >
+        <i class="fa-solid fa-phone text-xs text-steel"></i>
+        <span>Contact Office</span>
+      </a>
+    </div>
+
+    <!-- Back Link -->
+    <div>
+      <button
+        onclick="window.history.back()"
+        class="inline-flex items-center gap-1.5 text-xs font-mono text-[#5C6470] hover:text-obsidian underline underline-offset-2 transition py-1"
+      >
+        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+        <span>Return to previous screen</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-borderline bg-white/70 py-3 sm:py-4 px-4 sm:px-6 text-center text-[10px] sm:text-xs font-mono text-[#74777F]">
+    <span>STEGI Designs &amp; Construction &middot; Architectural Vellum Portal &middot; Tel: +91 90251 36398</span>
+  </footer>
+
+</body>
+</html>
