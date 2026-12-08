@@ -34,10 +34,10 @@ const Services = () => {
       mod: "MOD.04 // DETAILING",
       icon: PenTool,
       title: "Structural Drawings",
-      desc: "Site-ready calculation sheets, anchorage nodes, rebar distribution schedules, and Bar Bending Schedules (BBS) engineered for zero-waste steel fabricators.",
-      tag: "BAR BENDING SCHEDULES INCLUDED",
+      desc: "Structural drawings of foundation, column,beam,slab and other structural members will be provided.",
+      tag: "DETAILED DRAWING OF STRUCTURAL MEMBERS",
       image: "/images/structural-detailing.jpg",
-      imageBadge: "SECT // REINFORCEMENT & REBAR BBS"
+      imageBadge: "SECT // REINFORCEMENT DETAILS"
     },
     {
       mod: "MOD.05 // ESTIMATION",
