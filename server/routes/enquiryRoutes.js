@@ -43,15 +43,23 @@ router.post('/', async (req, res) => {
     }
 
     // Dispatch email notification to given email ID (stegi.designs@gmail.com)
+    let emailDispatched = false;
+    let emailProvider = 'none';
     try {
-      await sendEnquiryEmail(savedItem, recipientEmail);
+      const mailResult = await sendEnquiryEmail(savedItem, recipientEmail);
+      emailDispatched = Boolean(mailResult && mailResult.success && !mailResult.simulated);
+      emailProvider = mailResult?.provider || 'none';
     } catch (mailErr) {
       console.warn('Mail send error:', mailErr.message);
     }
 
     res.status(201).json({
       success: true,
-      message: 'Enquiry submitted successfully and forwarded to email.',
+      emailDispatched,
+      emailProvider,
+      message: emailDispatched
+        ? 'Enquiry submitted successfully and forwarded to email.'
+        : 'Enquiry saved successfully.',
       data: savedItem
     });
   } catch (error) {

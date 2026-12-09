@@ -1,38 +1,210 @@
+const https = require('https');
 const nodemailer = require('nodemailer');
 
-const createTransporter = () => {
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const postJson = (hostname, path, headers, payload) =>
+  new Promise((resolve, reject) => {
+    const body = JSON.stringify(payload);
+    const req = https.request(
+      {
+        hostname,
+        path,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(body),
+          ...headers
+        },
+        timeout: 10000
+      },
+      (res) => {
+        let raw = '';
+        res.on('data', (chunk) => {
+          raw += chunk;
+        });
+        res.on('end', () => {
+          let parsed = null;
+          try {
+            parsed = raw ? JSON.parse(raw) : {};
+          } catch {
+            parsed = { raw };
+          }
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            resolve(parsed);
+          } else {
+            const msg = parsed?.message || parsed?.error?.message || `HTTP ${res.statusCode}`;
+            reject(new Error(`${hostname} API error: ${msg}`));
+          }
+        });
+      }
+    );
+
+    req.on('timeout', () => {
+      req.destroy(new Error(`${hostname} request timed out`));
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+
+const sendViaResend = async ({ to, subject, text, replyTo, attachments }) => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null;
+
+  const payload = {
+    from: process.env.RESEND_FROM || 'STEGI Portal <onboarding@resend.dev>',
+    to: [to],
+    subject,
+    text
+  };
+
+  if (replyTo && EMAIL_REGEX.test(replyTo)) {
+    payload.reply_to = replyTo;
+  }
+  if (attachments && attachments.length > 0) {
+    payload.attachments = attachments.map((a) => ({
+      filename: a.filename,
+      content: a.content
+    }));
+  }
+
+  const data = await postJson(
+    'api.resend.com',
+    '/emails',
+    { Authorization: `Bearer ${apiKey}` },
+    payload
+  );
+
+  return {
+    success: true,
+    simulated: false,
+    provider: 'resend',
+    messageId: data?.id || 'resend-' + Date.now()
+  };
+};
+
+const sendViaBrevo = async ({ to, subject, text, replyTo, attachments }) => {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) return null;
+
+  const payload = {
+    sender: {
+      name: 'STEGI Portal',
+      email: process.env.BREVO_SENDER_EMAIL || to
+    },
+    to: [{ email: to }],
+    subject,
+    textContent: text
+  };
+
+  if (replyTo && EMAIL_REGEX.test(replyTo)) {
+    payload.replyTo = { email: replyTo };
+  }
+  if (attachments && attachments.length > 0) {
+    payload.attachment = attachments.map((a) => ({
+      name: a.filename,
+      content: a.content
+    }));
+  }
+
+  const data = await postJson(
+    'api.brevo.com',
+    '/v3/smtp/email',
+    {
+      'api-key': apiKey,
+      Accept: 'application/json'
+    },
+    payload
+  );
+
+  return {
+    success: true,
+    simulated: false,
+    provider: 'brevo',
+    messageId: data?.messageId || 'brevo-' + Date.now()
+  };
+};
+
+const sendViaSmtp = async ({ fromLabel, to, subject, text, replyTo, attachments }) => {
   const host = process.env.SMTP_HOST;
   const port = parseInt(process.env.SMTP_PORT || '587', 10);
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
 
-  if (host && user && pass && pass !== 'your_app_password') {
-    return nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465,
-      auth: { user, pass }
-    });
+  if (!host || !user || !pass || pass === 'your_app_password') {
+    return null;
   }
 
-  // Simulated email delivery logger when SMTP credentials are not configured yet
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass }
+  });
+
+  const mailOptions = {
+    from: `"${fromLabel}" <${user}>`,
+    to,
+    subject,
+    text
+  };
+
+  if (replyTo && EMAIL_REGEX.test(replyTo)) {
+    mailOptions.replyTo = replyTo;
+  }
+  if (attachments && attachments.length > 0) {
+    mailOptions.attachments = attachments.map((a) => ({
+      filename: a.filename,
+      content: a.content,
+      encoding: 'base64'
+    }));
+  }
+
+  const info = await transporter.sendMail(mailOptions);
   return {
-    sendMail: async (mailOptions) => {
-      console.log('--------------------------------------------------');
-      console.log('[Email Notification Simulated Delivery]');
-      console.log(`To: ${mailOptions.to}`);
-      console.log(`Subject: ${mailOptions.subject}`);
-      console.log(`Attachments: ${mailOptions.attachments ? mailOptions.attachments.map(a => a.filename).join(', ') : 'None'}`);
-      console.log(`Body:\n${mailOptions.text || mailOptions.html}`);
-      console.log('--------------------------------------------------');
-      return { messageId: 'simulated-' + Date.now(), accepted: [mailOptions.to] };
-    }
+    success: true,
+    simulated: false,
+    provider: 'smtp',
+    messageId: info?.messageId || 'smtp-' + Date.now()
+  };
+};
+
+const dispatchEmail = async (options) => {
+  // Prefer HTTPS email APIs (port 443) so Render free tier never blocks outbound mail
+  if (process.env.RESEND_API_KEY) {
+    return sendViaResend(options);
+  }
+  if (process.env.BREVO_API_KEY) {
+    return sendViaBrevo(options);
+  }
+
+  const smtpResult = await sendViaSmtp(options);
+  if (smtpResult) {
+    return smtpResult;
+  }
+
+  // Simulated email delivery logger when no email provider is configured
+  console.log('--------------------------------------------------');
+  console.log('[Email Notification Simulated Delivery]');
+  console.log(`To: ${options.to}`);
+  console.log(`Subject: ${options.subject}`);
+  console.log(
+    `Attachments: ${options.attachments ? options.attachments.map((a) => a.filename).join(', ') : 'None'}`
+  );
+  console.log(`Body:\n${options.text}`);
+  console.log('--------------------------------------------------');
+
+  return {
+    success: false,
+    simulated: true,
+    provider: 'simulated',
+    messageId: 'simulated-' + Date.now()
   };
 };
 
 const sendEnquiryEmail = async (enquiryData, recipientEmail) => {
   const targetEmail = recipientEmail || process.env.EMAIL_RECIPIENT || 'stegi.designs@gmail.com';
-  const transporter = createTransporter();
 
   const textContent = `
 New Project Enquiry Received at STEGI Designs & Construction
@@ -50,17 +222,17 @@ Timestamp: ${new Date().toLocaleString()}
 Sent from STEGI Designs Portal
 `;
 
-  return transporter.sendMail({
-    from: `"STEGI Portal" <${process.env.SMTP_USER || 'stegi.designs@gmail.com'}>`,
+  return dispatchEmail({
+    fromLabel: 'STEGI Portal',
     to: targetEmail,
     subject: `[STEGI Project Enquiry] ${enquiryData.service} - ${enquiryData.name}`,
-    text: textContent
+    text: textContent,
+    replyTo: enquiryData.email
   });
 };
 
 const sendCareerEmail = async (careerData, recipientEmail) => {
   const targetEmail = recipientEmail || process.env.EMAIL_RECIPIENT || 'stegi.designs@gmail.com';
-  const transporter = createTransporter();
 
   const textContent = `
 New Career Application Received at STEGI Designs & Construction
@@ -76,26 +248,23 @@ Timestamp: ${new Date().toLocaleString()}
 Sent from STEGI HR Career Intake
 `;
 
-  const mailOptions = {
-    from: `"STEGI Careers" <${process.env.SMTP_USER || 'stegi.designs@gmail.com'}>`,
-    to: targetEmail,
-    subject: `[STEGI Career Application] ${careerData.discipline || careerData.position} - ${careerData.name}`,
-    text: textContent
-  };
-
-  // Attach resume file if uploaded
+  const attachments = [];
   if (careerData.resumeBase64 && careerData.resumeFileName) {
     const rawBase64 = careerData.resumeBase64.replace(/^data:[^;]+;base64,/, '');
-    mailOptions.attachments = [
-      {
-        filename: careerData.resumeFileName,
-        content: rawBase64,
-        encoding: 'base64'
-      }
-    ];
+    attachments.push({
+      filename: careerData.resumeFileName,
+      content: rawBase64
+    });
   }
 
-  return transporter.sendMail(mailOptions);
+  return dispatchEmail({
+    fromLabel: 'STEGI Careers',
+    to: targetEmail,
+    subject: `[STEGI Career Application] ${careerData.discipline || careerData.position} - ${careerData.name}`,
+    text: textContent,
+    replyTo: careerData.email,
+    attachments
+  });
 };
 
 module.exports = { sendEnquiryEmail, sendCareerEmail };

@@ -58,8 +58,10 @@ router.post('/', async (req, res) => {
       memoryCareers.unshift(savedItem);
     }
 
+    let emailDispatched = false;
+    let emailProvider = 'none';
     try {
-      await sendCareerEmail({
+      const mailResult = await sendCareerEmail({
         name,
         email,
         phone,
@@ -67,13 +69,19 @@ router.post('/', async (req, res) => {
         resumeFileName: finalFile,
         resumeBase64: resumeBase64 || null
       }, recipientEmail);
+      emailDispatched = Boolean(mailResult && mailResult.success && !mailResult.simulated);
+      emailProvider = mailResult?.provider || 'none';
     } catch (mailErr) {
       console.warn('Mail send error:', mailErr.message);
     }
 
     res.status(201).json({
       success: true,
-      message: 'Job application submitted successfully with resume attached and sent to HR email.',
+      emailDispatched,
+      emailProvider,
+      message: emailDispatched
+        ? 'Job application submitted successfully with resume attached and sent to HR email.'
+        : 'Job application saved successfully.',
       data: savedItem
     });
   } catch (error) {

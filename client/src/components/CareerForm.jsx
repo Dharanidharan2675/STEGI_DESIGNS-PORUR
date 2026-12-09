@@ -171,9 +171,9 @@ const CareerForm = () => {
     );
     const waUrl = `https://wa.me/919025136398?text=${waText}`;
 
-    // Fast parallel dispatch: Local MERN API (instant ~20ms) + FormSubmit with strict 4s timeout
+    // Fast parallel dispatch: Local MERN API + FormSubmit with 8s timeout
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     const uploadBody = new FormData();
     uploadBody.append('Full Name', formData.name);
@@ -226,7 +226,7 @@ const CareerForm = () => {
     const apiData = localApiResult.status === 'fulfilled' ? localApiResult.value : null;
 
     const isDelivered = (fsData && (fsData.success === 'true' || fsData.success === true)) || 
-                        (apiData && apiData.success === true);
+                        (apiData && apiData.emailDispatched === true);
     const isActivationRequired = fsData && fsData.message && fsData.message.toLowerCase().includes('activat');
 
     if (isDelivered) {

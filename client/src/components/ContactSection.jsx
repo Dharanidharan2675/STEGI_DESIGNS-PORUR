@@ -74,9 +74,9 @@ const ContactSection = () => {
     );
     const waUrl = `https://wa.me/919025136398?text=${waText}`;
 
-    // Fast parallel dispatch: Local backend API (instant 10ms) + FormSubmit with strict 3.5s timeout
+    // Fast parallel dispatch: Local backend API + FormSubmit with 8s timeout
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     const formSubmitPromise = fetch('https://formsubmit.co/ajax/stegi.designs@gmail.com', {
       method: 'POST',
@@ -122,7 +122,7 @@ const ContactSection = () => {
     const apiData = localApiResult.status === 'fulfilled' ? localApiResult.value : null;
 
     const isDelivered = (fsData && (fsData.success === 'true' || fsData.success === true)) || 
-                        (apiData && apiData.success === true);
+                        (apiData && apiData.emailDispatched === true);
     const isActivationRequired = fsData && fsData.message && fsData.message.toLowerCase().includes('activat');
 
     if (isDelivered) {
