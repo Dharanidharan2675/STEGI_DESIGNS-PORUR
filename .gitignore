@@ -2,6 +2,7 @@ node_modules/
 server/.env
 .env
 .netlify/
+.wrangler/
 client/dist/
 .DS_Store
 Thumbs.db
