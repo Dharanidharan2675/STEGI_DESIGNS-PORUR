@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "npm install --include=dev --prefix client && npm run build:client"
+  command = "rm -rf client/node_modules && npm install --include=dev --prefix client && npm run build:client"
   publish = "client/dist"
 
 [build.environment]
