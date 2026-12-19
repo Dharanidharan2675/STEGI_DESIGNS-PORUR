@@ -17,8 +17,8 @@
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.15",
-    "@netlify/database": "^2.0.6",
     "@netlify/functions": "^7.1.1",
+    "mongoose": "^9.13.6",
     "nodemailer": "^10.6.8"
   }
 }

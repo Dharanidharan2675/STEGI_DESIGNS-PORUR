@@ -1,45 +1,40 @@
-import { getDb } from './_lib/db.mjs';
+import { Project, INITIAL_PROJECTS, connectMongo } from './_lib/db.mjs';
 
 const VALID_CATEGORIES = ['elevation', 'residential', 'construction'];
 
-function formatProject(row) {
-  return {
-    id: row.id,
-    _id: String(row.id),
-    title: row.title,
-    category: row.category,
-    scale: row.scale,
-    description: row.description,
-    image: row.image,
-    featured: row.featured,
-    createdAt: row.created_at
-  };
-}
-
 export default async (req) => {
-  const db = getDb();
+  const dbStatus = await connectMongo();
 
   if (req.method === 'GET') {
     try {
       const url = new URL(req.url);
       const category = url.searchParams.get('category');
 
-      const rows =
-        category && category !== 'all' && VALID_CATEGORIES.includes(category)
-          ? await db.sql`
-              SELECT id, title, category, scale, description, image, featured, created_at
-              FROM projects
-              WHERE category = ${category}
-              ORDER BY created_at DESC, id DESC
-            `
-          : await db.sql`
-              SELECT id, title, category, scale, description, image, featured, created_at
-              FROM projects
-              ORDER BY created_at DESC, id DESC
-            `;
+      if (dbStatus.connected) {
+        const filter =
+          category && category !== 'all' && VALID_CATEGORIES.includes(category)
+            ? { category }
+            : {};
+        let list = await Project.find(filter).sort({ createdAt: -1 }).lean();
+        if (list.length === 0 && !category) {
+          await Project.insertMany(
+            INITIAL_PROJECTS.map(({ _id, ...rest }) => rest)
+          );
+          list = await Project.find().sort({ createdAt: -1 }).lean();
+        }
+        return Response.json({ success: true, count: list.length, data: list });
+      }
 
-      const data = rows.map(formatProject);
-      return Response.json({ success: true, count: data.length, data });
+      const filtered =
+        category && category !== 'all' && VALID_CATEGORIES.includes(category)
+          ? INITIAL_PROJECTS.filter((p) => p.category === category)
+          : INITIAL_PROJECTS;
+      return Response.json({
+        success: true,
+        source: 'default',
+        count: filtered.length,
+        data: filtered
+      });
     } catch (error) {
       console.error('GET /api/projects error:', error);
       return Response.json(
@@ -50,6 +45,16 @@ export default async (req) => {
   }
 
   if (req.method === 'POST') {
+    if (!dbStatus.connected) {
+      return Response.json(
+        {
+          success: false,
+          message: 'Database not connected. Configure MONGODB_URI in Netlify environment variables.'
+        },
+        { status: 503 }
+      );
+    }
+
     try {
       const body = await req.json().catch(() => null);
       if (!body) {
@@ -67,19 +72,23 @@ export default async (req) => {
         return Response.json(
           {
             success: false,
-            message: 'Required fields: title, category (elevation|residential|construction), scale, description, image.'
+            message:
+              'Required fields: title, category (elevation|residential|construction), scale, description, image.'
           },
           { status: 400 }
         );
       }
 
-      const [row] = await db.sql`
-        INSERT INTO projects (title, category, scale, description, image, featured)
-        VALUES (${title}, ${category}, ${scale}, ${description}, ${image}, ${featured})
-        RETURNING id, title, category, scale, description, image, featured, created_at
-      `;
+      const doc = await Project.create({
+        title,
+        category,
+        scale,
+        description,
+        image,
+        featured
+      });
 
-      return Response.json({ success: true, data: formatProject(row) }, { status: 201 });
+      return Response.json({ success: true, data: doc.toObject() }, { status: 201 });
     } catch (error) {
       console.error('POST /api/projects error:', error);
       return Response.json(

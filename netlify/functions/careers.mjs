@@ -1,40 +1,27 @@
 import { getStore } from '@netlify/blobs';
 import { randomUUID } from 'node:crypto';
-import { getDb } from './_lib/db.mjs';
+import { Career, connectMongo } from './_lib/db.mjs';
 import { sendCareerEmail } from './_lib/email.mjs';
 
-function formatCareer(row) {
-  return {
-    id: row.id,
-    _id: String(row.id),
-    name: row.name,
-    email: row.email,
-    phone: row.phone,
-    position: row.position,
-    discipline: row.position,
-    experience: row.experience,
-    portfolio: row.portfolio,
-    resumeFileName: row.resume_file_name,
-    resumeFileSize: row.resume_file_size,
-    notes: row.notes,
-    status: row.status,
-    appliedAt: row.applied_at
-  };
-}
-
 export default async (req, context) => {
-  const db = getDb();
+  const dbStatus = await connectMongo();
 
   if (req.method === 'GET') {
+    if (!dbStatus.connected) {
+      return Response.json(
+        {
+          success: false,
+          database: dbStatus.mode,
+          message: 'Database not connected. Configure MONGODB_URI in Netlify environment variables.',
+          data: []
+        },
+        { status: 503 }
+      );
+    }
+
     try {
-      const rows = await db.sql`
-        SELECT id, name, email, phone, position, experience, portfolio,
-               resume_file_name, resume_file_size, notes, status, applied_at
-        FROM careers
-        ORDER BY applied_at DESC
-      `;
-      const data = rows.map(formatCareer);
-      return Response.json({ success: true, count: data.length, data });
+      const list = await Career.find().sort({ appliedAt: -1 }).lean();
+      return Response.json({ success: true, count: list.length, data: list });
     } catch (error) {
       console.error('GET /api/careers error:', error);
       return Response.json(
@@ -72,7 +59,6 @@ export default async (req, context) => {
         );
       }
 
-      // Persist resume file privately in Netlify Blobs when provided
       let resumeBlobKey = null;
       if (resumeBase64 && resumeFileName) {
         try {
@@ -104,20 +90,42 @@ export default async (req, context) => {
 
       const portfolioValue = portfolioUrl || resumeFileName || 'Resume Attached';
 
-      const [row] = await db.sql`
-        INSERT INTO careers (
-          name, email, phone, position, experience, portfolio,
-          resume_file_name, resume_file_size, resume_blob_key, notes
-        )
-        VALUES (
-          ${name}, ${email}, ${phone}, ${finalPosition}, ${experience}, ${portfolioValue},
-          ${resumeFileName}, ${resumeFileSize}, ${resumeBlobKey}, ${notes}
-        )
-        RETURNING id, name, email, phone, position, experience, portfolio,
-                  resume_file_name, resume_file_size, notes, status, applied_at
-      `;
+      let savedItem;
+      let storedInDb = false;
 
-      const savedItem = formatCareer(row);
+      if (dbStatus.connected) {
+        const doc = await Career.create({
+          name,
+          email,
+          phone,
+          position: finalPosition,
+          experience,
+          portfolio: portfolioValue,
+          resumeFileName,
+          resumeFileSize,
+          resumeBlobKey,
+          notes
+        });
+        savedItem = doc.toObject();
+        storedInDb = true;
+      } else {
+        savedItem = {
+          _id: `car-${Date.now()}`,
+          name,
+          email,
+          phone,
+          position: finalPosition,
+          discipline: finalPosition,
+          experience,
+          portfolio: portfolioValue,
+          resumeFileName,
+          resumeFileSize,
+          resumeBlobKey,
+          notes,
+          status: 'Under Review',
+          appliedAt: new Date().toISOString()
+        };
+      }
 
       let emailDispatched = false;
       let emailProvider = 'none';
@@ -142,12 +150,15 @@ export default async (req, context) => {
       return Response.json(
         {
           success: true,
+          storedInDb,
           emailDispatched,
           emailProvider,
           resumeStored: Boolean(resumeBlobKey),
           message: emailDispatched
             ? 'Job application submitted successfully with resume attached and sent to HR email.'
-            : 'Job application saved successfully.',
+            : storedInDb
+              ? 'Job application saved successfully.'
+              : 'Application received (configure MONGODB_URI to persist in database).',
           data: savedItem
         },
         { status: 201 }

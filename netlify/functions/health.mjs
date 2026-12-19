@@ -1,11 +1,11 @@
-import { checkDbHealth } from './_lib/db.mjs';
+import { connectMongo } from './_lib/db.mjs';
 
 export default async (req) => {
   if (req.method === 'HEAD') {
     return new Response(null, { status: 200 });
   }
 
-  const database = await checkDbHealth();
+  const database = await connectMongo();
 
   return Response.json(
     {

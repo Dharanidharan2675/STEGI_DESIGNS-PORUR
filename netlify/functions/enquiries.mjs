@@ -1,36 +1,27 @@
-import { getDb } from './_lib/db.mjs';
+import { Enquiry, connectMongo } from './_lib/db.mjs';
 import { sendEnquiryEmail } from './_lib/email.mjs';
 
 const VALID_STATUSES = ['New', 'Contacted', 'In Progress', 'Completed'];
 
-function formatEnquiry(row) {
-  return {
-    id: row.id,
-    _id: String(row.id),
-    name: row.name,
-    phone: row.phone,
-    email: row.email,
-    service: row.service,
-    plotSize: row.plot_size,
-    budget: row.budget,
-    message: row.message,
-    status: row.status,
-    createdAt: row.created_at
-  };
-}
-
 export default async (req) => {
-  const db = getDb();
+  const dbStatus = await connectMongo();
 
   if (req.method === 'GET') {
+    if (!dbStatus.connected) {
+      return Response.json(
+        {
+          success: false,
+          database: dbStatus.mode,
+          message: 'Database not connected. Configure MONGODB_URI in Netlify environment variables.',
+          data: []
+        },
+        { status: 503 }
+      );
+    }
+
     try {
-      const rows = await db.sql`
-        SELECT id, name, phone, email, service, plot_size, budget, message, status, created_at
-        FROM enquiries
-        ORDER BY created_at DESC
-      `;
-      const data = rows.map(formatEnquiry);
-      return Response.json({ success: true, count: data.length, data });
+      const list = await Enquiry.find().sort({ createdAt: -1 }).lean();
+      return Response.json({ success: true, count: list.length, data: list });
     } catch (error) {
       console.error('GET /api/enquiries error:', error);
       return Response.json(
@@ -64,13 +55,36 @@ export default async (req) => {
         );
       }
 
-      const [row] = await db.sql`
-        INSERT INTO enquiries (name, phone, email, service, plot_size, budget, message, status)
-        VALUES (${name}, ${phone}, ${email}, ${service}, ${plotSize}, ${budget}, ${message}, ${status})
-        RETURNING id, name, phone, email, service, plot_size, budget, message, status, created_at
-      `;
+      let savedItem;
+      let storedInDb = false;
 
-      const savedItem = formatEnquiry(row);
+      if (dbStatus.connected) {
+        const doc = await Enquiry.create({
+          name,
+          phone,
+          email,
+          service,
+          plotSize,
+          budget,
+          message,
+          status
+        });
+        savedItem = doc.toObject();
+        storedInDb = true;
+      } else {
+        savedItem = {
+          _id: `enq-${Date.now()}`,
+          name,
+          phone,
+          email,
+          service,
+          plotSize,
+          budget,
+          message,
+          status,
+          createdAt: new Date().toISOString()
+        };
+      }
 
       let emailDispatched = false;
       let emailProvider = 'none';
@@ -85,11 +99,14 @@ export default async (req) => {
       return Response.json(
         {
           success: true,
+          storedInDb,
           emailDispatched,
           emailProvider,
           message: emailDispatched
             ? 'Enquiry submitted successfully and forwarded to email.'
-            : 'Enquiry saved successfully.',
+            : storedInDb
+              ? 'Enquiry saved successfully.'
+              : 'Enquiry received (configure MONGODB_URI to persist in database).',
           data: savedItem
         },
         { status: 201 }
