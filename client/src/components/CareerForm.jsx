@@ -161,7 +161,7 @@ const CareerForm = () => {
     const mailtoUrl = `mailto:stegi.designs@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     const waText = encodeURIComponent(
-      `*New Career Application for STEGI Designs*\n\n` +
+      `*New Career Application for STEGI Design*\n\n` +
       `*Name:* ${formData.name}\n` +
       `*Email:* ${formData.email}\n` +
       `*Phone:* ${formData.phone}\n` +

@@ -10,7 +10,7 @@ const Hero = () => {
           {/* Left Column: Hero Text & Actions */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Pill Badge: STEGI DESIGNS & CONSTRUCTION */}
+            {/* Pill Badge: STEGI DESIGN & CONSTRUCTION */}
             <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-steel-border bg-white text-xs font-mono text-steel shadow-sm">
               <img 
                 src="/logo.png" 
@@ -24,7 +24,7 @@ const Hero = () => {
                 }}
                 className="w-4 h-4 rounded object-contain" 
               />
-              <span className="tracking-wider uppercase font-semibold">STEGI DESIGNS &amp; CONSTRUCTION</span>
+              <span className="tracking-wider uppercase font-semibold">STEGI DESIGN &amp; CONSTRUCTION</span>
             </div>
 
             {/* Headline */}

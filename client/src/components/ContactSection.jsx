@@ -65,7 +65,7 @@ const ContactSection = () => {
     const mailtoUrl = `mailto:stegi.designs@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     const waText = encodeURIComponent(
-      `*New Project Enquiry for STEGI Designs*\n\n` +
+      `*New Project Enquiry for STEGI Design*\n\n` +
       `*Name:* ${formData.name}\n` +
       `*Phone:* ${formData.phone}\n` +
       `*Email:* ${formData.email || 'Not Provided'}\n` +
@@ -185,7 +185,7 @@ const ContactSection = () => {
             
             <div className="space-y-1">
               <span className="font-mono text-xs font-bold text-steel uppercase tracking-wider">CONTACT</span>
-              <h3 className="text-xl font-heading font-bold text-obsidian">STEGI Designs &amp; Construction</h3>
+              <h3 className="text-xl font-heading font-bold text-obsidian">STEGI Design &amp; Construction</h3>
             </div>
 
             {/* Direct Line / Phone */}

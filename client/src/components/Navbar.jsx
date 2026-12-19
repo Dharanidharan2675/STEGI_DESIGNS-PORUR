@@ -29,7 +29,7 @@ const Navbar = () => {
                 STEGI
               </span>
               <span className="font-mono text-[10px] tracking-widest text-[#5C6470] mt-1">
-                | DESIGNS &amp; BUILD
+                | DESIGN &amp; BUILD
               </span>
             </div>
           </a>

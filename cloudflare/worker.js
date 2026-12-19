@@ -228,7 +228,7 @@ async function handleEnquiries(request, env) {
         to: recipientEmail,
         subject: `[STEGI Project Enquiry] ${service} - ${name}`,
         replyTo: email,
-        text: `New Project Enquiry at STEGI Designs & Construction\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'N/A'}\nService: ${service}\nPlot Size: ${plotSize}\nBudget: ${budget}\n\nDetails:\n${message || 'None'}\n\nTimestamp: ${savedItem.createdAt}`
+        text: `New Project Enquiry at STEGI Design & Construction\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'N/A'}\nService: ${service}\nPlot Size: ${plotSize}\nBudget: ${budget}\n\nDetails:\n${message || 'None'}\n\nTimestamp: ${savedItem.createdAt}`
       });
     } catch (err) {
       log('warn', 'enquiry_email_error', { error: err?.message });
@@ -312,7 +312,7 @@ async function handleCareers(request, env) {
         to: recipientEmail,
         subject: `[STEGI Career Application] ${position} - ${name}`,
         replyTo: email,
-        text: `New Career Application at STEGI Designs & Construction\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nDiscipline: ${position}\nFile: ${resumeFileName || portfolio}\n\nTimestamp: ${savedItem.appliedAt}`,
+        text: `New Career Application at STEGI Design & Construction\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nDiscipline: ${position}\nFile: ${resumeFileName || portfolio}\n\nTimestamp: ${savedItem.appliedAt}`,
         attachments
       });
     } catch (err) {

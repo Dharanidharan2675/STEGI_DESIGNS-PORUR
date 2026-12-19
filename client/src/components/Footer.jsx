@@ -27,7 +27,7 @@ const Footer = () => {
               </div>
               <div className="flex flex-col">
                 <span className="font-heading font-bold text-base tracking-wider text-obsidian leading-none">STEGI</span>
-                <span className="font-mono text-[9px] tracking-widest text-[#5C6470] mt-1">DESIGNS &amp; CONSTRUCTION</span>
+                <span className="font-mono text-[9px] tracking-widest text-[#5C6470] mt-1">DESIGN &amp; CONSTRUCTION</span>
               </div>
             </div>
             <p className="text-xs text-[#5C6470] max-w-sm leading-relaxed">
@@ -80,7 +80,7 @@ const Footer = () => {
 
         {/* Bottom bar (Chennai practice and ISO num removed) */}
         <div className="pt-8 border-t border-borderline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#74777F] font-mono">
-          <div>&copy; 2026 STEGI Designs &amp; Construction. All rights reserved.</div>
+          <div>&copy; 2026 STEGI Design &amp; Construction. All rights reserved.</div>
           <div className="flex items-center gap-4">
             <a href="#what-we-do" className="hover:text-steel">Capabilities</a>
             <span>&middot;</span>

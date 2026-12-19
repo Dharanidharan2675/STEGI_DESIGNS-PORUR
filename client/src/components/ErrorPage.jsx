@@ -43,7 +43,7 @@ export const ErrorPage = ({
           </div>
           <div>
             <span className="font-heading font-bold text-xs sm:text-sm tracking-wider text-obsidian block leading-none">STEGI</span>
-            <span className="font-mono text-[8px] sm:text-[9px] tracking-widest text-[#5C6470]">DESIGNS &amp; CONSTRUCTION</span>
+            <span className="font-mono text-[8px] sm:text-[9px] tracking-widest text-[#5C6470]">DESIGN &amp; CONSTRUCTION</span>
           </div>
         </a>
 
@@ -135,7 +135,7 @@ export const ErrorPage = ({
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-borderline bg-white/70 py-3 sm:py-4 px-4 sm:px-6 text-center text-[10px] sm:text-xs font-mono text-[#74777F]">
-        <span>STEGI Designs &amp; Construction &middot; Practice support: +91 90251 36398</span>
+        <span>STEGI Design &amp; Construction &middot; Practice support: +91 90251 36398</span>
       </footer>
 
     </div>
